@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  /* MD3 Color Palette */
+  --color-primary: #005bbf;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1a73e8;
+  --color-on-primary-container: #ffffff;
+  --color-primary-fixed: #d8e2ff;
+  --color-primary-fixed-dim: #adc7ff;
+  --color-on-primary-fixed: #001a41;
+  --color-on-primary-fixed-variant: #004493;
+  --color-inverse-primary: #adc7ff;
+
+  --color-secondary: #5b00df;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #7531ff;
+  --color-on-secondary-container: #eadfff;
+  --color-secondary-fixed: #e8ddff;
+  --color-secondary-fixed-dim: #cfbdff;
+  --color-on-secondary-fixed: #22005d;
+  --color-on-secondary-fixed-variant: #5300cd;
+
+  --color-tertiary: #006d2a;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #16893a;
+  --color-on-tertiary-container: #000701;
+  --color-tertiary-fixed: #8ffa9b;
+  --color-tertiary-fixed-dim: #73dc82;
+  --color-on-tertiary-fixed: #002108;
+  --color-on-tertiary-fixed-variant: #00531e;
+
+  --color-background: #f9f9ff;
+  --color-on-background: #191c23;
+  --color-surface: #f9f9ff;
+  --color-on-surface: #191c23;
+  --color-surface-variant: #e0e2ec;
+  --color-on-surface-variant: #414754;
+  --color-surface-dim: #d8d9e3;
+  --color-surface-bright: #f9f9ff;
+  --color-surface-tint: #005bc0;
+  --color-surface-container: #ecedf7;
+  --color-surface-container-low: #f2f3fd;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #e6e8f2;
+  --color-surface-container-highest: #e0e2ec;
+  --color-inverse-surface: #2d3038;
+  --color-inverse-on-surface: #eff0fa;
+
+  --color-outline: #727785;
+  --color-outline-variant: #c1c6d6;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Fonts */
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f9f9ff;
+  color: #191c23;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Manrope", sans-serif;
+}
+
+/* Utility classes */
+.glass-nav {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(249, 249, 255, 0.88);
+}
+
+.btn-gradient {
+  background: linear-gradient(to right, #005bbf, #1a73e8);
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #005bbf, #1a73e8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #005bbf 0%, #1a73e8 100%);
+}
+
+.secondary-gradient {
+  background: linear-gradient(135deg, #5b00df 0%, #7531ff 100%);
+}
+
+.editorial-shadow {
+  box-shadow: 0 20px 40px rgba(25, 28, 35, 0.06);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Confetti particle */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti-particle {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confetti-fall linear forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Smooth page transitions */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeSlideUp 0.3s ease forwards;
+}
+
+/* Score ring */
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: 314;
+  }
+
+  to {
+    stroke-dashoffset: var(--ring-offset);
+  }
+}
+
+.score-ring {
+  animation: ring-fill 1.2s ease-out forwards;
+}
+
+/* Knowledge score pulse */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(91, 0, 223, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 12px rgba(91, 0, 223, 0);
+  }
+}
+
+.score-pulse {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
